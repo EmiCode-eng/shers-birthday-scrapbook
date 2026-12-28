@@ -1,0 +1,1180 @@
+/* ==========================================================================
+   Page-Specific Layouts & Micro-Animations (Pages 1–5)
+   ========================================================================== */
+
+/* ===================== PÁGINA 1: PORTADA ===================== */
+.page-cover {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  padding: 10px 6px 8px;
+}
+
+.cover-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 13px;
+  border-radius: var(--radius-pill);
+  background: var(--pastel-lavender-soft);
+  border: 1px solid rgba(205, 180, 255, 0.34);
+  color: var(--pastel-lavender);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.cover-title-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  z-index: 2;
+}
+
+.cover-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 7.6vw, 2.35rem);
+  font-weight: 600;
+  line-height: 1.1;
+  margin: 0;
+  background: linear-gradient(135deg, var(--pastel-butter) 0%, var(--pastel-peach) 48%, var(--pastel-lavender) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 3px 12px rgba(205, 180, 255, 0.18));
+}
+
+.cover-subtitle {
+  font-size: 0.9rem;
+  line-height: 1.48;
+  color: var(--text-secondary);
+  max-width: 296px;
+  text-wrap: balance;
+  margin: 0;
+}
+
+.cover-hero {
+  position: relative;
+  width: min(255px, 68vw);
+  max-height: 36vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 4px 0;
+}
+
+.cover-hero svg {
+  width: 100%;
+  height: auto;
+  max-height: 100%;
+  filter: drop-shadow(0 12px 24px rgba(10, 8, 20, 0.45));
+}
+
+.cover-footer {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  z-index: 2;
+}
+
+.cover-footer-note {
+  font-family: var(--font-hand);
+  font-size: 1.25rem;
+  color: var(--pastel-mint);
+  margin: 0;
+  opacity: 0.92;
+}
+
+.swipe-cue-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: rgba(252, 232, 166, 0.12);
+  border: 1px solid rgba(252, 232, 166, 0.3);
+  color: var(--pastel-butter);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  animation: nudgeLeft 2.4s ease-in-out infinite;
+}
+
+@keyframes nudgeLeft {
+  0%,
+  100% {
+    transform: translateX(0);
+    opacity: 0.78;
+  }
+  50% {
+    transform: translateX(-6px);
+    opacity: 1;
+  }
+}
+
+/* Esquina inferior derecha ligeramente doblada en portada */
+.page-curl-cue {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 44px;
+  height: 44px;
+  pointer-events: none;
+  z-index: 4;
+  overflow: hidden;
+  border-bottom-right-radius: var(--radius-book);
+}
+
+.page-curl-cue::before {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(
+    315deg,
+    #14111f 0%,
+    #14111f 46%,
+    rgba(205, 180, 255, 0.34) 50%,
+    #322c4a 56%,
+    #252136 100%
+  );
+  border-top-left-radius: 10px;
+  box-shadow: -3px -3px 10px rgba(10, 8, 18, 0.42);
+  transform-origin: bottom right;
+  animation: gentleCurl 3.2s ease-in-out infinite;
+}
+
+@keyframes gentleCurl {
+  0%,
+  100% {
+    transform: scale(0.82);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+
+/* Pegatinas / stickers flotantes */
+.cover-sticker {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+/* Animaciones sutiles en ilustraciones SVG */
+.svg-float-slow {
+  animation: floatSlow 4.2s ease-in-out infinite;
+}
+
+.svg-flicker {
+  transform-origin: center bottom;
+  animation: candleFlicker 1.8s ease-in-out infinite;
+}
+
+.svg-sparkle-pulse {
+  transform-origin: center;
+  animation: sparklePulse 2.8s ease-in-out infinite;
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes candleFlicker {
+  0%,
+  100% {
+    transform: scaleY(1) rotate(-1deg);
+    opacity: 0.95;
+  }
+  50% {
+    transform: scaleY(1.12) rotate(2deg);
+    opacity: 1;
+  }
+}
+
+@keyframes sparklePulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.88);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+/* ===================== PÁGINA 2: COLLAGE MICHI ===================== */
+.page-michi {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  gap: 8px;
+}
+
+.michi-tap-hint {
+  font-size: 0.76rem;
+  color: var(--pastel-butter);
+  opacity: 0.9;
+  margin: 4px 0 0;
+}
+
+.michi-collage-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: 1fr 1fr;
+  gap: 10px 12px;
+  align-items: center;
+  justify-items: center;
+  padding: 6px 2px 4px;
+}
+
+.michi-slot-0 {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: end;
+}
+
+.michi-slot-1 {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: start;
+  margin-top: 12px;
+}
+
+.michi-slot-2 {
+  grid-column: 1 / span 2;
+  grid-row: 2;
+  margin-top: -6px;
+}
+
+/* Componente Polaroid 3D */
+.polaroid-btn {
+  position: relative;
+  display: block;
+  width: clamp(134px, 38vw, 162px);
+  aspect-ratio: 3 / 3.95;
+  padding: 0;
+  border: none;
+  background: transparent;
+  perspective: 950px;
+  transform: rotate(var(--card-rot, 0deg));
+  transition: transform 280ms ease;
+}
+
+.polaroid-btn:hover {
+  transform: rotate(var(--card-rot, 0deg)) scale(1.03);
+}
+
+.polaroid-btn.is-flipped {
+  z-index: 6;
+  transform: rotate(0deg) scale(1.05);
+}
+
+.polaroid-inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform var(--flip-duration) var(--flip-easing);
+}
+
+.polaroid-btn.is-flipped .polaroid-inner {
+  transform: rotateY(180deg);
+}
+
+.polaroid-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 6px;
+  box-shadow: var(--shadow-card);
+  padding: 7px 7px 26px;
+  display: flex;
+  flex-direction: column;
+}
+
+.polaroid-face[data-tone='lavender'] {
+  background: var(--paper-lavender);
+}
+.polaroid-face[data-tone='mint'] {
+  background: var(--paper-mint);
+}
+.polaroid-face[data-tone='peach'] {
+  background: var(--paper-peach);
+}
+.polaroid-face[data-tone='butter'] {
+  background: var(--paper-butter);
+}
+.polaroid-face[data-tone='rose'] {
+  background: var(--paper-rose);
+}
+
+.polaroid-photo-wrap {
+  position: relative;
+  display: block;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  border-radius: 3px;
+  overflow: hidden;
+  background: #2b263d;
+}
+
+.polaroid-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.polaroid-caption {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: 4px;
+  text-align: center;
+  font-family: var(--font-hand);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-ink-dark);
+  line-height: 1.1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.polaroid-tape {
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-3deg);
+  width: 56px;
+  height: 16px;
+  z-index: 4;
+}
+
+/* Reverso de Polaroid (mensaje del michi) */
+.polaroid-back {
+  transform: rotateY(180deg);
+  padding: 12px 10px 10px;
+  justify-content: space-between;
+  text-align: center;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 18px,
+    rgba(78, 69, 102, 0.12) 18px,
+    rgba(78, 69, 102, 0.12) 19px
+  );
+  background-origin: content-box;
+}
+
+.polaroid-back-paw {
+  color: var(--text-ink-soft);
+  opacity: 0.65;
+  display: flex;
+  justify-content: center;
+}
+
+.polaroid-back-msg {
+  font-family: var(--font-hand);
+  font-size: 0.96rem;
+  font-weight: 600;
+  line-height: 1.24;
+  color: var(--text-ink-dark);
+  margin: 2px 0;
+}
+
+.polaroid-back-sig {
+  font-size: 0.67rem;
+  font-weight: 700;
+  color: var(--text-ink-soft);
+  margin: 0;
+}
+
+.polaroid-flip-cue {
+  font-size: 0.62rem;
+  color: var(--text-ink-soft);
+  opacity: 0.72;
+  margin-top: 2px;
+}
+
+@media (max-height: 700px) {
+  .polaroid-btn {
+    width: clamp(122px, 34vw, 146px);
+  }
+  .polaroid-back-msg {
+    font-size: 0.88rem;
+  }
+}
+
+/* ===================== PÁGINA 3: ELLA + CÓMPLICE ===================== */
+.page-friend {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 0;
+  gap: 8px;
+}
+
+.friend-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+}
+
+.friend-photos-row {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-top: 10px;
+}
+
+/* Marco protagonista de la cumpleañera */
+.hero-photo-frame {
+  position: relative;
+  width: clamp(166px, 49vw, 204px);
+  aspect-ratio: 3 / 4.05;
+  padding: 9px 9px 34px;
+  border-radius: 10px;
+  background: linear-gradient(155deg, var(--paper-cream) 0%, var(--paper-lavender) 100%);
+  border: 2px solid var(--pastel-lavender);
+  box-shadow: 0 14px 30px rgba(10, 8, 20, 0.5), 0 0 22px rgba(205, 180, 255, 0.16);
+  transform: rotate(-2.4deg);
+  z-index: 2;
+}
+
+.hero-photo-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 5px;
+  overflow: hidden;
+  background: #2b263d;
+}
+
+.hero-photo-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-photo-caption {
+  position: absolute;
+  left: 9px;
+  right: 9px;
+  bottom: 6px;
+  text-align: left;
+  font-family: var(--font-hand);
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text-ink-dark);
+}
+
+.hero-tape-left {
+  top: -7px;
+  left: -14px;
+  width: 54px;
+  height: 16px;
+  transform: rotate(-28deg);
+}
+
+.hero-tape-right {
+  top: -7px;
+  right: -12px;
+  width: 50px;
+  height: 15px;
+  transform: rotate(24deg);
+}
+
+/* Mini Polaroid del 4to michi acompañándola */
+.sidekick-photo-frame {
+  position: relative;
+  width: clamp(114px, 33vw, 134px);
+  aspect-ratio: 3 / 3.9;
+  margin-left: -14px;
+  margin-bottom: -10px;
+  padding: 6px 6px 25px;
+  border-radius: 7px;
+  background: var(--paper-peach);
+  box-shadow: var(--shadow-card);
+  transform: rotate(6deg);
+  z-index: 3;
+}
+
+.sidekick-photo-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #2b263d;
+}
+
+.sidekick-photo-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sidekick-photo-caption {
+  position: absolute;
+  left: 5px;
+  right: 5px;
+  bottom: 4px;
+  text-align: center;
+  font-family: var(--font-hand);
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--text-ink-dark);
+}
+
+.sidekick-tape {
+  top: -7px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-4deg);
+  width: 48px;
+  height: 14px;
+}
+
+/* Gatito asomándose sobre la foto */
+.friend-peeking-cat {
+  position: absolute;
+  top: -22px;
+  left: 14px;
+  width: 56px;
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* Notas adhesivas (sticky notes) */
+.sticky-notes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding: 6px 2px 2px;
+}
+
+.sticky-note {
+  position: relative;
+  padding: 10px 11px;
+  border-radius: 4px 12px 4px 10px;
+  color: var(--text-ink-dark);
+  font-family: var(--font-hand);
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.22;
+  box-shadow: var(--shadow-sticky);
+  transform: rotate(var(--note-rot, 0deg));
+  transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  border: none;
+  text-align: left;
+}
+
+.sticky-note:nth-child(3) {
+  grid-column: 1 / span 2;
+  max-width: 82%;
+  justify-self: center;
+  text-align: center;
+}
+
+.sticky-note:active {
+  transform: rotate(0deg) scale(1.04);
+}
+
+.sticky-note[data-tone='butter'] {
+  background: var(--paper-butter);
+}
+.sticky-note[data-tone='mint'] {
+  background: var(--paper-mint);
+}
+.sticky-note[data-tone='peach'] {
+  background: var(--paper-peach);
+}
+.sticky-note[data-tone='lavender'] {
+  background: var(--paper-lavender);
+}
+.sticky-note[data-tone='rose'] {
+  background: var(--paper-rose);
+}
+
+@media (max-height: 700px) {
+  .hero-photo-frame {
+    width: clamp(148px, 43vw, 178px);
+  }
+  .sidekick-photo-frame {
+    width: clamp(102px, 29vw, 122px);
+  }
+  .sticky-note {
+    padding: 8px 9px;
+    font-size: 0.92rem;
+  }
+}
+
+/* ===================== PÁGINA 4: EL FRASCO (NOTA #1) ===================== */
+.page-jar {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 0;
+  gap: 6px;
+}
+
+.jar-stage {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 0 2px;
+}
+
+/* Zona superior: Nota #1 desplegada + botón o mensaje puente */
+.jar-top-zone {
+  position: relative;
+  width: 100%;
+  min-height: 178px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  z-index: 5;
+}
+
+/* Tarjeta flotante de Nota #1 */
+.floating-note {
+  position: relative;
+  width: min(290px, 92%);
+  padding: 13px 15px 14px;
+  border-radius: 10px;
+  background: linear-gradient(160deg, var(--paper-butter) 0%, #f8e9b5 100%);
+  color: var(--text-ink-dark);
+  box-shadow: 0 12px 26px rgba(10, 8, 20, 0.42), 0 0 20px rgba(252, 232, 166, 0.18);
+  transform-origin: center center;
+  transition:
+    transform 620ms cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 420ms ease,
+    border-radius 450ms ease;
+  animation: noteHover 3.8s ease-in-out infinite;
+}
+
+.floating-note::before {
+  content: '';
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: 50%;
+  height: 1px;
+  background: rgba(78, 69, 102, 0.14);
+  opacity: 0;
+  transition: opacity 280ms ease;
+}
+
+@keyframes noteHover {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(-0.8deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(0.8deg);
+  }
+}
+
+.floating-note-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.floating-note-num {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: rgba(205, 180, 255, 0.45);
+  color: var(--text-ink-dark);
+}
+
+.floating-note-date {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-ink-soft);
+}
+
+.floating-note-text {
+  font-family: var(--font-hand);
+  font-size: 1.08rem;
+  font-weight: 600;
+  line-height: 1.26;
+  margin: 0;
+  color: var(--text-ink-dark);
+}
+
+/* Fase 1: Doblar la nota */
+.floating-note.phase-folding {
+  animation: none;
+  transform: perspective(600px) rotateX(62deg) scale(0.26, 0.36);
+  opacity: 0;
+  border-radius: 18px;
+}
+
+.floating-note.phase-folding::before {
+  opacity: 1;
+}
+
+.floating-note.phase-hidden {
+  animation: none;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.2);
+}
+
+/* Papelito doblado / estrellita origami que cae al frasco */
+.folded-slip {
+  position: absolute;
+  top: 66px;
+  left: 50%;
+  width: 44px;
+  height: 30px;
+  margin-left: -22px;
+  z-index: 6;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(0, 0, 0) scale(0.5) rotate(-6deg);
+}
+
+.folded-slip.is-folding {
+  opacity: 1;
+  transform: translate3d(0, 8px, 0) scale(1) rotate(-8deg);
+  transition: transform 420ms cubic-bezier(0.34, 1.45, 0.64, 1) 240ms, opacity 260ms ease 220ms;
+}
+
+.folded-slip.is-lid-open {
+  opacity: 1;
+  transform: translate3d(0, 24px, 0) scale(0.98) rotate(5deg);
+  transition: transform 380ms ease-in-out;
+}
+
+.folded-slip.is-dropping {
+  opacity: 1;
+  animation: noteDropBounce 760ms cubic-bezier(0.35, 0.05, 0.45, 1) forwards;
+}
+
+.folded-slip.is-settled {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@keyframes noteDropBounce {
+  0% {
+    transform: translate3d(0, 24px, 0) scale(0.98) rotate(5deg);
+  }
+  58% {
+    transform: translate3d(-12px, calc(var(--drop-y, 200px) + 6px), 0) scale(0.92) rotate(-14deg);
+  }
+  74% {
+    transform: translate3d(-10px, calc(var(--drop-y, 200px) - 14px), 0) scale(0.94) rotate(-6deg);
+  }
+  88% {
+    transform: translate3d(-11px, calc(var(--drop-y, 200px) + 2px), 0) scale(0.92) rotate(-11deg);
+  }
+  100% {
+    transform: translate3d(-11px, var(--drop-y, 200px), 0) scale(0.92) rotate(-9deg);
+  }
+}
+
+/* Botón principal del frasco */
+.jar-save-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(205, 180, 255, 0.5);
+  background: linear-gradient(135deg, rgba(205, 180, 255, 0.24) 0%, rgba(255, 181, 167, 0.24) 100%);
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 500;
+  box-shadow: 0 6px 18px rgba(10, 8, 20, 0.35);
+  transition: transform 180ms ease, background 200ms ease, opacity 300ms ease;
+}
+
+.jar-save-btn:hover:not(:disabled) {
+  transform: translateY(-1px) scale(1.02);
+  background: linear-gradient(135deg, rgba(205, 180, 255, 0.34) 0%, rgba(255, 181, 167, 0.32) 100%);
+}
+
+.jar-save-btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.jar-save-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+/* Mensaje puente tras guardar la nota */
+.jar-bridge-wrap {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 6px 14px;
+  gap: 10px;
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 650ms ease, transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.jar-bridge-wrap.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.jar-bridge-quote {
+  font-family: var(--font-hand);
+  font-size: 1.38rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--pastel-butter);
+  margin: 0;
+  max-width: 290px;
+}
+
+.jar-reopen-hint {
+  font-size: 0.76rem;
+  color: var(--pastel-mint);
+  margin: 0;
+  opacity: 0.9;
+}
+
+.jar-replay-btn {
+  background: transparent;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  padding: 4px 12px;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  transition: color 180ms ease, border-color 180ms ease;
+}
+
+.jar-replay-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+/* Zona inferior: Frasco ilustrado + gatito sentado */
+.jar-visual-zone {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 4px;
+}
+
+.jar-svg-button {
+  position: relative;
+  border: none;
+  background: transparent;
+  padding: 0;
+  width: min(268px, 78vw);
+  max-height: 225px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  cursor: default;
+}
+
+.jar-svg-button.is-clickable {
+  cursor: pointer;
+}
+
+.jar-svg-button svg {
+  width: 100%;
+  height: auto;
+  max-height: 225px;
+  overflow: visible;
+}
+
+/* Animación del corcho del frasco */
+.jar-cork-group {
+  transform-box: fill-box;
+  transform-origin: center center;
+  transition: transform 440ms cubic-bezier(0.34, 1.38, 0.64, 1);
+}
+
+.jar-cork-group.is-open {
+  transform: translate(12px, -30px) rotate(14deg);
+}
+
+/* Nota brillando dentro del frasco */
+.jar-settled-note {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center center;
+  transition: opacity 320ms ease;
+}
+
+.jar-settled-note.is-visible {
+  opacity: 1;
+}
+
+.jar-glow-halo {
+  opacity: 0;
+  transition: opacity 700ms ease;
+}
+
+.jar-glow-halo.is-glowing {
+  opacity: 1;
+  animation: jarGlowPulse 2.8s ease-in-out infinite;
+}
+
+@keyframes jarGlowPulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+/* Modal para releer Nota #1 */
+.jar-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 35;
+  background: var(--bg-modal);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeIn 220ms ease;
+}
+
+.jar-modal-card {
+  width: 100%;
+  max-width: 295px;
+  padding: 18px 18px 16px;
+  border-radius: 14px;
+  background: linear-gradient(160deg, var(--paper-butter) 0%, #f7e6ad 100%);
+  color: var(--text-ink-dark);
+  box-shadow: 0 18px 42px rgba(8, 6, 16, 0.6);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: popIn 280ms cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+.jar-modal-close {
+  align-self: center;
+  margin-top: 4px;
+  padding: 7px 18px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.88) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* ===================== PÁGINA 5: CARTA FINAL ===================== */
+.page-letter {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  gap: 8px;
+}
+
+.letter-header-doodle {
+  display: flex;
+  justify-content: center;
+  margin-bottom: -2px;
+}
+
+/* Contenedor con scroll vertical aislado para no interferir con swipe horizontal */
+.letter-scroll-area {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  padding: 10px 8px 18px 4px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(205, 180, 255, 0.28) transparent;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0px,
+    #000 12px,
+    #000 calc(100% - 18px),
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0px,
+    #000 12px,
+    #000 calc(100% - 18px),
+    transparent 100%
+  );
+}
+
+.letter-scroll-area::-webkit-scrollbar {
+  width: 4px;
+}
+
+.letter-scroll-area::-webkit-scrollbar-thumb {
+  background: rgba(205, 180, 255, 0.28);
+  border-radius: 99px;
+}
+
+.letter-salutation {
+  font-family: var(--font-hand);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--pastel-peach);
+  margin: 0 0 12px;
+}
+
+.letter-paragraph {
+  font-size: 0.96rem;
+  line-height: 1.74;
+  color: var(--text-primary);
+  margin: 0 0 14px;
+  font-weight: 400;
+}
+
+.letter-signoff {
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.letter-closing {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.letter-signature {
+  font-family: var(--font-hand);
+  font-size: 1.48rem;
+  font-weight: 700;
+  color: var(--pastel-lavender);
+  margin: 0;
+}
+
+.letter-margin-paws {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 14px 0 6px;
+  color: var(--pastel-mint);
+  opacity: 0.45;
+}
+
+.letter-confetti-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 10px 0 8px;
+}
+
+.confetti-trigger-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 22px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 181, 167, 0.48);
+  background: linear-gradient(135deg, rgba(255, 181, 167, 0.22) 0%, rgba(205, 180, 255, 0.22) 55%, rgba(168, 230, 207, 0.22) 100%);
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 500;
+  box-shadow: 0 6px 18px rgba(10, 8, 20, 0.32);
+  transition: transform 180ms ease, background 200ms ease;
+}
+
+.confetti-trigger-btn:hover {
+  transform: translateY(-1px) scale(1.03);
+}
+
+.confetti-trigger-btn:active {
+  transform: scale(0.95);
+}

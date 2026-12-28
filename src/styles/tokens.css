@@ -1,0 +1,65 @@
+/* ==========================================================================
+   Dark Pastel ("Cozy Nocturnal") Design Tokens
+   Sin negro puro (#000000) ni blanco puro (#FFFFFF)
+   ========================================================================== */
+
+:root {
+  /* Superficies nocturnas */
+  --bg-backdrop: #12101b;
+  --bg-backdrop-glow: #1f1933;
+  --bg-page: #1e1b2b;
+  --bg-page-elevated: #252136;
+  --bg-page-back: #242034;
+  --bg-spine: #151221;
+  --bg-modal: rgba(18, 16, 27, 0.82);
+
+  /* Textos crema suaves */
+  --text-primary: #f4efe6;
+  --text-secondary: #d7cfe6;
+  --text-muted: #aba2bf;
+  --text-ink-dark: #2c263b;
+  --text-ink-soft: #4e4566;
+
+  /* Paleta pastel */
+  --pastel-lavender: #cdb4ff;
+  --pastel-lavender-soft: rgba(205, 180, 255, 0.22);
+  --pastel-mint: #a8e6cf;
+  --pastel-mint-soft: rgba(168, 230, 207, 0.22);
+  --pastel-peach: #ffb5a7;
+  --pastel-peach-soft: rgba(255, 181, 167, 0.22);
+  --pastel-butter: #fce8a6;
+  --pastel-butter-soft: rgba(252, 232, 166, 0.24);
+  --pastel-rose: #f4bfd4;
+  --pastel-rose-soft: rgba(244, 191, 212, 0.22);
+
+  /* Papel Polaroid y notas */
+  --paper-cream: #f5efe6;
+  --paper-lavender: #ede6fa;
+  --paper-mint: #e4f6ee;
+  --paper-peach: #fceae5;
+  --paper-butter: #fbf3d5;
+  --paper-rose: #f9e6ee;
+
+  /* Bordes y sombras cálidas */
+  --border-subtle: rgba(205, 180, 255, 0.16);
+  --border-strong: rgba(205, 180, 255, 0.32);
+  --shadow-book: 0 24px 60px rgba(10, 8, 18, 0.65), 0 6px 20px rgba(10, 8, 18, 0.45);
+  --shadow-card: 0 10px 24px rgba(11, 9, 20, 0.42);
+  --shadow-sticky: 0 8px 18px rgba(11, 9, 20, 0.34);
+
+  /* Tipografías */
+  --font-display: 'Fredoka', ui-rounded, 'Hiragino Maru Gothic ProN', system-ui, sans-serif;
+  --font-hand: 'Caveat', 'Segoe Print', 'Bradley Hand', cursive;
+  --font-body: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Radii y dimensiones */
+  --radius-book: 20px;
+  --radius-card: 12px;
+  --radius-pill: 999px;
+
+  /* Tiempos de animación */
+  --turn-duration: 680ms;
+  --turn-easing: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --flip-duration: 620ms;
+  --flip-easing: cubic-bezier(0.34, 1.32, 0.64, 1);
+}

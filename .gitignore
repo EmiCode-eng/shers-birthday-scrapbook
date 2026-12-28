@@ -1,0 +1,8 @@
+node_modules
+dist
+.DS_Store
+*.local
+
+# Original unoptimized photos (optimized .webp versions live in public/photos/)
+/*.jpg
+

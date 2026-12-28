@@ -1,0 +1,234 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-backdrop);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--pastel-lavender);
+  outline-offset: 3px;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* Fondo nocturno exterior con tenue resplandor pastel */
+.app-shell {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: max(12px, env(safe-area-inset-top)) 14px max(12px, env(safe-area-inset-bottom));
+  background:
+    radial-gradient(circle at 18% 15%, rgba(205, 180, 255, 0.12) 0%, transparent 42%),
+    radial-gradient(circle at 82% 85%, rgba(255, 181, 167, 0.09) 0%, transparent 44%),
+    radial-gradient(circle at 50% 48%, var(--bg-backdrop-glow) 0%, var(--bg-backdrop) 72%);
+  overflow: hidden;
+  user-select: none;
+}
+
+/* Estrellitas ambientales fuera de la libreta */
+.ambient-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.ambient-star {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--pastel-butter);
+  opacity: 0.35;
+  animation: twinkle 4.2s ease-in-out infinite;
+}
+
+.ambient-star:nth-child(2n) {
+  background: var(--pastel-lavender);
+  animation-duration: 5.4s;
+}
+
+.ambient-star:nth-child(3n) {
+  background: var(--pastel-mint);
+  animation-duration: 3.8s;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.18;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 0.65;
+    transform: scale(1.18);
+  }
+}
+
+/* Patrón dot-grid sutil sobre las páginas */
+.dot-grid-surface {
+  background-color: var(--bg-page);
+  background-image:
+    radial-gradient(rgba(205, 180, 255, 0.13) 1.15px, transparent 1.15px),
+    linear-gradient(
+      90deg,
+      rgba(16, 13, 28, 0.48) 0%,
+      rgba(16, 13, 28, 0.14) 4.5%,
+      transparent 11%,
+      transparent 96%,
+      rgba(205, 180, 255, 0.04) 100%
+    );
+  background-size: 18px 18px, 100% 100%;
+  background-position: 6px 6px, 0 0;
+}
+
+/* Cinta washi translúcida pastel con bordes ligeramente rasgados */
+.washi-tape {
+  position: absolute;
+  height: 18px;
+  width: 66px;
+  opacity: 0.82;
+  border-radius: 2px;
+  pointer-events: none;
+  box-shadow: 0 2px 5px rgba(12, 10, 22, 0.22);
+  clip-path: polygon(
+    3% 0%,
+    97% 0%,
+    100% 18%,
+    96% 36%,
+    100% 56%,
+    97% 78%,
+    100% 100%,
+    4% 100%,
+    0% 80%,
+    3% 58%,
+    0% 35%,
+    3% 16%
+  );
+}
+
+.washi-lavender {
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(205, 180, 255, 0.68),
+    rgba(205, 180, 255, 0.68) 6px,
+    rgba(232, 220, 255, 0.48) 6px,
+    rgba(232, 220, 255, 0.48) 12px
+  );
+}
+
+.washi-mint {
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(168, 230, 207, 0.68),
+    rgba(168, 230, 207, 0.68) 6px,
+    rgba(216, 245, 234, 0.45) 6px,
+    rgba(216, 245, 234, 0.45) 12px
+  );
+}
+
+.washi-peach {
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 181, 167, 0.7),
+    rgba(255, 181, 167, 0.7) 6px,
+    rgba(255, 218, 210, 0.48) 6px,
+    rgba(255, 218, 210, 0.48) 12px
+  );
+}
+
+.washi-butter {
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(252, 232, 166, 0.72),
+    rgba(252, 232, 166, 0.72) 6px,
+    rgba(254, 245, 212, 0.48) 6px,
+    rgba(254, 245, 212, 0.48) 12px
+  );
+}
+
+.washi-rose {
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(244, 191, 212, 0.7),
+    rgba(244, 191, 212, 0.7) 6px,
+    rgba(250, 224, 235, 0.48) 6px,
+    rgba(250, 224, 235, 0.48) 12px
+  );
+}
+
+/* Encabezado compacto común de páginas interiores */
+.page-header {
+  text-align: center;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 2;
+}
+
+.page-kicker {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--pastel-lavender);
+  opacity: 0.86;
+  margin: 0 0 2px;
+}
+
+.page-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.22rem, 4.8vw, 1.48rem);
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+  line-height: 1.18;
+}
+
+/* Confetti canvas global */
+.confetti-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 60;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 180ms !important;
+  }
+}
