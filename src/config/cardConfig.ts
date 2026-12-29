@@ -113,24 +113,26 @@ export interface CardConfig {
   };
 }
 
+const photoUrl = (filename: string) => `${import.meta.env.BASE_URL}photos/${filename}`;
+
 /**
  * ============================================================================
  *  CONFIGURACIÓN CENTRAL DE LA TARJETA DE CUMPLEAÑOS (CERO EMOJIS)
  *  Edita únicamente este archivo para cambiar nombres, fechas, textos, nombre
  *  de descarga y los 7 archivos de imagen (sin tocar ningún otro archivo):
  *
- *   1. ./photos/cat_1.webp  (Michi - Polaroid 1)
- *   2. ./photos/cat_2.webp  (Michi - Polaroid 2)
- *   3. ./photos/cat_3.webp  (Michi - Polaroid 3)
- *   4. ./photos/cat_4.webp  (Michi cómplice - Página 3)
- *   5. ./photos/she.webp    (Cumpleañera - Página 3)
- *   6. ./photos/nota.jpg    (Nota #1 escaneada - Página 4)
- *   7. ./photos/carta.jpg   (Carta en hoja morada clara - Página 5)
+ *   1. public/photos/cat_1.webp  (Michi - Polaroid 1)
+ *   2. public/photos/cat_2.webp  (Michi - Polaroid 2)
+ *   3. public/photos/cat_3.webp  (Michi - Polaroid 3)
+ *   4. public/photos/cat_4.webp  (Michi cómplice - Página 3)
+ *   5. public/photos/she.webp    (Cumpleañera - Página 3)
+ *   6. public/photos/nota.jpg    (Nota #1 escaneada - Página 4)
+ *   7. public/photos/carta.jpg   (Carta en hoja morada clara - Página 5)
  * ============================================================================
  */
 export const cardConfig: CardConfig = {
   meta: {
-    pageTitle: '¡Feliz Cumpleaños, Sher!',
+    pageTitle: 'Feliz cumpleaños, Sherling',
     recipientName: 'Sherling',
     catName: 'El Michi',
     birthdayDate: '28 de diciembre',
@@ -175,7 +177,7 @@ export const cardConfig: CardConfig = {
     photos: [
       {
         id: 'michi-1',
-        src: './photos/cat_1.webp',
+        src: photoUrl('cat_1.webp'),
         alt: 'Foto 1 del michi gris',
         caption: 'Supervisor oficial',
         backMessage:
@@ -188,7 +190,7 @@ export const cardConfig: CardConfig = {
       },
       {
         id: 'michi-2',
-        src: './photos/cat_2.webp',
+        src: photoUrl('cat_2.webp'),
         alt: 'Foto 2 del michi gris',
         caption: 'Siesta real',
         backMessage:
@@ -201,7 +203,7 @@ export const cardConfig: CardConfig = {
       },
       {
         id: 'michi-3',
-        src: './photos/cat_3.webp',
+        src: photoUrl('cat_3.webp'),
         alt: 'Foto 3 del michi gris',
         caption: 'Carita tierna',
         backMessage:
@@ -220,13 +222,13 @@ export const cardConfig: CardConfig = {
     kicker: 'PÁGINA 03 • DÚO FAVORITO',
     title: 'La cumpleañera y su cómplice',
     friendPhoto: {
-      src: './photos/she.webp',
+      src: photoUrl('she.webp'),
       alt: 'Foto de la cumpleañera Sherling',
       caption: 'Siempre radiante',
       objectPosition: '50% 35%',
     },
     catPhoto: {
-      src: './photos/cat_4.webp',
+      src: photoUrl('cat_4.webp'),
       alt: 'Foto 4 del michi cómplice',
       caption: 'Fiel cómplice',
       objectPosition: '50% 42%',
@@ -264,7 +266,7 @@ export const cardConfig: CardConfig = {
     noteNumber: 'Nota #1',
     noteDate: '28 de diciembre • Tu día',
     noteImage: {
-      src: './photos/nota.jpg',
+      src: photoUrl('nota.jpg'),
       alt: 'Nota número uno escrita a mano en papel amarillo para inaugurar nuestro frasco',
       lightboxTitle: 'Nota #1 • Nuestro frasco',
     },
@@ -282,7 +284,7 @@ export const cardConfig: CardConfig = {
     kicker: 'PÁGINA 05 • CON TODO MI CARIÑO',
     title: 'Una carta para ti',
     letterImage: {
-      src: './photos/carta.jpg',
+      src: photoUrl('carta.jpg'),
       alt: 'Carta de cumpleaños escrita a mano por Emily en hoja morada clara para Sherling',
       lightboxTitle: 'Para mi mejor amiga • Sher',
     },
