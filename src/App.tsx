@@ -1,7 +1,8 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { cardConfig } from './config/cardConfig';
 import { Notebook } from './components/Notebook';
 import { ConfettiCanvas } from './components/ConfettiCanvas';
+import { ImageLightbox, type LightboxItem } from './components/ImageLightbox';
 import { PageCover } from './components/pages/PageCover';
 import { PageMichiCollage } from './components/pages/PageMichiCollage';
 import { PageFriendCollage } from './components/pages/PageFriendCollage';
@@ -21,10 +22,15 @@ const AMBIENT_STARS = [
 
 export const App: React.FC = () => {
   const [confettiBurst, setConfettiBurst] = useState(0);
-  const [isJarModalOpen, setIsJarModalOpen] = useState(false);
+  const [lightboxItem, setLightboxItem] = useState<LightboxItem | null>(null);
+  const [currentPage, setCurrentPage] = useState(0);
 
   useEffect(() => {
     document.title = cardConfig.meta.pageTitle;
+  }, []);
+
+  const handleCloseLightbox = useCallback(() => {
+    setLightboxItem(null);
   }, []);
 
   const pages = [
@@ -38,11 +44,13 @@ export const App: React.FC = () => {
     <PagePositivityJar
       key="jar"
       config={cardConfig.positivityJar}
-      onModalToggle={setIsJarModalOpen}
+      isActive={currentPage === 3}
+      onOpenLightbox={setLightboxItem}
     />,
     <PageFinalLetter
       key="letter"
       config={cardConfig.finalLetter}
+      onOpenLightbox={setLightboxItem}
       onTriggerConfetti={() => setConfettiBurst((n) => n + 1)}
     />,
   ];
@@ -71,7 +79,14 @@ export const App: React.FC = () => {
         pageAriaLabels={cardConfig.navigation.pageAriaLabels}
         prevAriaLabel={cardConfig.navigation.prevAriaLabel}
         nextAriaLabel={cardConfig.navigation.nextAriaLabel}
-        swipeDisabled={isJarModalOpen}
+        swipeDisabled={lightboxItem !== null}
+        onPageChange={setCurrentPage}
+      />
+
+      <ImageLightbox
+        item={lightboxItem}
+        labels={cardConfig.lightbox}
+        onClose={handleCloseLightbox}
       />
 
       <ConfettiCanvas burstKey={confettiBurst} />

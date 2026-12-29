@@ -12,7 +12,7 @@ interface NotebookProps {
   onPageChange?: (pageIndex: number) => void;
 }
 
-const TURN_MS = 700;
+const TURN_MS = 1160;
 
 export const Notebook: React.FC<NotebookProps> = ({
   pages,

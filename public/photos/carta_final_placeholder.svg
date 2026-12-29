@@ -1,0 +1,95 @@
+<!-- Reemplaza este placeholder con tu carta escaneada en hoja morada clara (1800-2200px WebP/JPG) y actualiza finalLetter.letterImage.src en src/config/cardConfig.ts -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1240" width="900" height="1240">
+  <defs>
+    <linearGradient id="lilacPaper" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EDE2FA"/>
+      <stop offset="48%" stop-color="#E4D4F4"/>
+      <stop offset="100%" stop-color="#DAC6EE"/>
+    </linearGradient>
+    <linearGradient id="paperVignette" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.18"/>
+      <stop offset="12%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="92%" stop-color="#5B4478" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#5B4478" stop-opacity="0.11"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Hoja morada clara / lila -->
+  <rect x="0" y="0" width="900" height="1240" rx="8" fill="url(#lilacPaper)"/>
+  <rect x="0" y="0" width="900" height="1240" rx="8" fill="url(#paperVignette)"/>
+
+  <!-- Línea de margen vertical sutil -->
+  <line x1="108" y1="68" x2="108" y2="1182" stroke="#C59AD8" stroke-width="2" opacity="0.52"/>
+
+  <!-- Renglones suaves de libreta -->
+  <g stroke="#BC9EE0" stroke-width="1.35" opacity="0.58">
+    <line x1="56" y1="168" x2="844" y2="168"/>
+    <line x1="56" y1="226" x2="844" y2="226"/>
+    <line x1="56" y1="284" x2="844" y2="284"/>
+    <line x1="56" y1="342" x2="844" y2="342"/>
+    <line x1="56" y1="400" x2="844" y2="400"/>
+    <line x1="56" y1="458" x2="844" y2="458"/>
+    <line x1="56" y1="516" x2="844" y2="516"/>
+    <line x1="56" y1="574" x2="844" y2="574"/>
+    <line x1="56" y1="632" x2="844" y2="632"/>
+    <line x1="56" y1="690" x2="844" y2="690"/>
+    <line x1="56" y1="748" x2="844" y2="748"/>
+    <line x1="56" y1="806" x2="844" y2="806"/>
+    <line x1="56" y1="864" x2="844" y2="864"/>
+    <line x1="56" y1="922" x2="844" y2="922"/>
+    <line x1="56" y1="980" x2="844" y2="980"/>
+    <line x1="56" y1="1038" x2="844" y2="1038"/>
+    <line x1="56" y1="1096" x2="844" y2="1096"/>
+    <line x1="56" y1="1154" x2="844" y2="1154"/>
+  </g>
+
+  <!-- Perforaciones sutiles en el margen izquierdo -->
+  <g fill="#2C2538" opacity="0.13">
+    <circle cx="48" cy="220" r="14"/>
+    <circle cx="48" cy="620" r="14"/>
+    <circle cx="48" cy="1020" r="14"/>
+  </g>
+
+  <!-- Fecha y saludo -->
+  <text x="802" y="122" text-anchor="end" font-family="'Segoe Print', 'Bradley Hand', cursive" font-size="25" fill="#5D4775">
+    Feliz cumpleaños
+  </text>
+  <path d="M820 104L822.4 111.6L830 114L822.4 116.4L820 124L817.6 116.4L810 114L817.6 111.6L820 104Z" fill="#9E7EC0" opacity="0.82"/>
+
+  <text x="132" y="158" font-family="'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive" font-size="38" font-weight="700" fill="#322546">
+    Querida Sher,
+  </text>
+
+  <!-- Párrafos manuscritos placeholder -->
+  <g font-family="'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive" font-size="29" fill="#332744">
+    <text x="132" y="274">Quería escribirte esta carta de puño y letra</text>
+    <text x="132" y="332">porque hay cosas bonitas que merecen papel</text>
+    <text x="132" y="390">de verdad y un lugar especial que puedas</text>
+    <text x="132" y="448">abrir cada vez que quieras recordar cuánto</text>
+    <text x="132" y="506">vales y lo mucho que se te quiere.</text>
+
+    <text x="132" y="622">Gracias por tu risa, por tu paciencia infinita</text>
+    <text x="132" y="680">con el michi y por hacer que cualquier día</text>
+    <text x="132" y="738">normal se sienta un poquito más luminoso.</text>
+    <text x="132" y="796">Que esta nueva vuelta al sol te traiga calma,</text>
+    <text x="132" y="854">sueños cumplidos y muchísimas razones</text>
+    <text x="132" y="912">nuevas para llenar nuestro frasco juntos.</text>
+  </g>
+
+  <!-- Despedida -->
+  <text x="818" y="1028" text-anchor="end" font-family="'Segoe Print', 'Bradley Hand', cursive" font-size="28" fill="#4B3B63">
+    Con todo mi cariño,
+  </text>
+  <text x="818" y="1086" text-anchor="end" font-family="'Segoe Print', 'Bradley Hand', cursive" font-size="34" font-weight="700" fill="#322546">
+    Tu amigo de siempre
+  </text>
+
+  <!-- Pequeño garabato de michi gris en la esquina inferior izquierda -->
+  <g transform="translate(132, 1028)" stroke="#484B5C" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.72">
+    <path d="M16 40L12 12L34 26L54 26L76 12L72 40C76 64 62 76 44 76C26 76 12 64 16 40Z" fill="#7B7F91" fill-opacity="0.28"/>
+    <path d="M38 28V37M44 27V39M50 28V37" stroke="#484B5C" stroke-width="2.5"/>
+    <circle cx="33" cy="48" r="3" fill="#322546"/>
+    <circle cx="55" cy="48" r="3" fill="#322546"/>
+    <path d="M39 58C42 61 46 61 49 58"/>
+  </g>
+</svg>

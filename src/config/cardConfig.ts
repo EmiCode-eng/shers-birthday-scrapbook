@@ -1,4 +1,5 @@
 export type PastelTone = 'lavender' | 'mint' | 'peach' | 'butter' | 'rose';
+export type StickyIconKind = 'moon' | 'sparkle' | 'paw';
 
 export interface PolaroidConfig {
   id: string;
@@ -19,6 +20,15 @@ export interface StickyNoteConfig {
   text: string;
   tone: PastelTone;
   rotation: number;
+  /** Icono SVG minimalista opcional en la esquina (sin emojis) */
+  icon?: StickyIconKind;
+}
+
+export interface ScannedAssetConfig {
+  src: string;
+  alt: string;
+  /** Título breve mostrado en la barra superior del visor ampliado */
+  lightboxTitle: string;
 }
 
 export interface CardConfig {
@@ -29,7 +39,7 @@ export interface CardConfig {
     recipientName: string;
     /** Nombre del michi (se usa como referencia en textos editables) */
     catName: string;
-    /** Fecha del cumpleaños para etiquetas y la Nota #1 */
+    /** Fecha del cumpleaños para etiquetas */
     birthdayDate: string;
   };
   navigation: {
@@ -37,6 +47,13 @@ export interface CardConfig {
     prevAriaLabel: string;
     nextAriaLabel: string;
     pageAriaLabels: [string, string, string, string, string];
+  };
+  lightbox: {
+    closeLabel: string;
+    zoomInLabel: string;
+    zoomOutLabel: string;
+    resetZoomLabel: string;
+    pinchHint: string;
   };
   cover: {
     badge: string;
@@ -74,91 +91,109 @@ export interface CardConfig {
     jarLabel: string;
     noteNumber: string;
     noteDate: string;
-    noteText: string;
+    /** Imagen escaneada de la Nota #1 (asset #6 de 7) */
+    noteImage: ScannedAssetConfig;
+    enlargeHint: string;
     saveButtonLabel: string;
     savingLabel: string;
     bridgeMessage: string;
     reopenHint: string;
-    modalTitle: string;
-    closeModalLabel: string;
     replayLabel: string;
   };
   finalLetter: {
     kicker: string;
     title: string;
-    salutation: string;
-    paragraphs: string[];
-    closing: string;
-    signature: string;
-    confettiButtonLabel: string;
-    confettiAfterLabel: string;
+    /** Imagen escaneada de la carta en hoja morada clara (asset #7 de 7) */
+    letterImage: ScannedAssetConfig;
+    enlargeHint: string;
+    downloadButtonLabel: string;
+    downloadedButtonLabel: string;
+    /** Nombre del archivo al descargar */
+    downloadFilename: string;
   };
 }
 
 /**
  * ============================================================================
- *  CONFIGURACIÓN CENTRAL DE LA TARJETA DE CUMPLEAÑOS
- *  Edita únicamente este archivo para cambiar nombres, fechas, fotos y textos.
- *  No necesitas tocar ningún otro archivo del proyecto.
+ *  CONFIGURACIÓN CENTRAL DE LA TARJETA DE CUMPLEAÑOS (CERO EMOJIS)
+ *  Edita únicamente este archivo para cambiar nombres, fechas, textos, nombre
+ *  de descarga y los 7 archivos de imagen (sin tocar ningún otro archivo):
+ *
+ *   1. ./photos/cat_1.webp  (Michi - Polaroid 1)
+ *   2. ./photos/cat_2.webp  (Michi - Polaroid 2)
+ *   3. ./photos/cat_3.webp  (Michi - Polaroid 3)
+ *   4. ./photos/cat_4.webp  (Michi cómplice - Página 3)
+ *   5. ./photos/she.webp    (Cumpleañera - Página 3)
+ *   6. ./photos/nota.jpg    (Nota #1 escaneada - Página 4)
+ *   7. ./photos/carta.jpg   (Carta en hoja morada clara - Página 5)
  * ============================================================================
  */
 export const cardConfig: CardConfig = {
   meta: {
-    pageTitle: '¡Feliz Cumpleaños, Sher! 🐾',
-    recipientName: 'Sher',
+    pageTitle: '¡Feliz Cumpleaños, Sher!',
+    recipientName: 'Sherling',
     catName: 'El Michi',
-    birthdayDate: 'Tu día especial',
+    birthdayDate: '28 de diciembre',
   },
 
   navigation: {
-    swipeHint: 'Desliza ←',
+    swipeHint: 'Desliza',
     prevAriaLabel: 'Página anterior',
     nextAriaLabel: 'Página siguiente',
     pageAriaLabels: [
       'Ir a la página 1: Portada',
-      'Ir a la página 2: El Michi',
-      'Ir a la página 3: Ella y su cómplice',
+      'Ir a la página 2: Cartitas del Michi',
+      'Ir a la página 3: Sher y su cómplice',
       'Ir a la página 4: Nuestro frasco',
       'Ir a la página 5: Carta final',
     ],
   },
 
+  lightbox: {
+    closeLabel: 'Cerrar',
+    zoomInLabel: 'Acercar',
+    zoomOutLabel: 'Alejar',
+    resetZoomLabel: 'Restablecer zoom',
+    pinchHint: 'Pellizca o toca dos veces para acercar',
+  },
+
   /* -------------------- PÁGINA 1: PORTADA -------------------- */
   cover: {
-    badge: 'EDICIÓN ESPECIAL • CUMPLEAÑOS',
+    badge: 'EDICIÓN ESPECIAL • TU DÍA',
     title: '¡Feliz Cumpleaños, Sher!',
-    subtitle: 'Un pequeño diario nocturno lleno de ronroneos, recuerdos y cosas bonitas para ti.',
-    footerNote: 'Hecho con mucho cariño',
+    subtitle:
+      'Un rinconcito nocturno lleno de ronroneos, recuerdos bonitos y todo mi cariño para celebrar contigo.',
+    footerNote: 'Hecho con mucho cariño para ti',
   },
 
   /* ---------------- PÁGINA 2: COLLAGE DEL MICHI ---------------- */
   michiCollage: {
-    kicker: 'PÁGINA 02 • EL JEFE DE LA CASA',
-    title: 'Mensajes del Michi',
-    tapHint: 'Toca cada foto para voltearla ✨',
-    flipBackHint: 'Toca para regresar ↺',
+    kicker: 'PÁGINA 02 • PATITAS Y RONRONEOS',
+    title: 'Cartitas del Michi',
+    tapHint: 'Toca cada foto para descubrir su mensaje',
+    flipBackHint: 'Toca para volver',
     photos: [
       {
         id: 'michi-1',
         src: './photos/cat_1.webp',
-        alt: 'Foto 1 del michi',
-        caption: 'Modo supervisor',
+        alt: 'Foto 1 del michi gris',
+        caption: 'Supervisor oficial',
         backMessage:
-          'Feliz cumple, humana favorita. Hoy prometo no tirarte nada de la mesa… al menos hasta las 3 a. m.',
-        backSignature: '— Con ronroneos, tu michi 🐾',
+          'Feliz cumple, humana favorita. Hoy prometo no tirar nada de la mesa… hasta que caiga la noche.',
+        backSignature: '— Con ronroneos, tu michi',
         frameTone: 'lavender',
-        tapeTone: 'peach',
+        tapeTone: 'mint',
         rotation: -4.2,
         objectPosition: '50% 42%',
       },
       {
         id: 'michi-2',
         src: './photos/cat_2.webp',
-        alt: 'Foto 2 del michi',
-        caption: 'Hora de la siesta',
+        alt: 'Foto 2 del michi gris',
+        caption: 'Siesta real',
         backMessage:
-          'Mi regalo de cumpleaños es dejarte acariciarme la pancita por exactamente 2.5 segundos. Úsalos sabiamente.',
-        backSignature: '— Atte. Su Majestad Peluda 👑',
+          'Como regalo de cumple, hoy te dejo acariciarme la pancita tres segundos completos. Eres la única autorizada.',
+        backSignature: '— Atte. Su Majestad Peluda',
         frameTone: 'mint',
         tapeTone: 'butter',
         rotation: 3.8,
@@ -167,11 +202,11 @@ export const cardConfig: CardConfig = {
       {
         id: 'michi-3',
         src: './photos/cat_3.webp',
-        alt: 'Foto 3 del michi',
-        caption: 'Carita de inocente',
+        alt: 'Foto 3 del michi gris',
+        caption: 'Carita tierna',
         backMessage:
-          'Gracias por las croquetas, los mimos y por ser mi lugar seguro favorito en todo el universo. ¡Miau cumple!',
-        backSignature: '— Tu bolita de pelos 💛',
+          'Gracias por los mimos, la paciencia y por ser mi persona segura en todo el universo. Que siempre seas muy feliz.',
+        backSignature: '— Tu bolita de pelos',
         frameTone: 'peach',
         tapeTone: 'lavender',
         rotation: -2.2,
@@ -182,75 +217,78 @@ export const cardConfig: CardConfig = {
 
   /* ------------- PÁGINA 3: ELLA + SU CÓMPLICE ------------- */
   friendCollage: {
-    kicker: 'PÁGINA 03 • DUO IMPARABLE',
+    kicker: 'PÁGINA 03 • DÚO FAVORITO',
     title: 'La cumpleañera y su cómplice',
     friendPhoto: {
       src: './photos/she.webp',
-      alt: 'Foto de la cumpleañera',
-      caption: 'Brillando como siempre ✨',
+      alt: 'Foto de la cumpleañera Sherling',
+      caption: 'Siempre radiante',
       objectPosition: '50% 35%',
     },
     catPhoto: {
       src: './photos/cat_4.webp',
       alt: 'Foto 4 del michi cómplice',
-      caption: 'Cómplice oficial 🐾',
+      caption: 'Fiel cómplice',
       objectPosition: '50% 42%',
     },
     stickyNotes: [
       {
         id: 'note-1',
-        text: 'Tu risa siempre mejora cualquier día gris 🌙',
+        text: 'Tu sonrisa tiene el don de iluminar hasta el día más nublado.',
         tone: 'butter',
         rotation: -4.5,
+        icon: 'moon',
       },
       {
         id: 'note-2',
-        text: 'Gracias por las pláticas eternas y las bromas que solo nos dan risa a nosotros 💫',
+        text: 'Gracias por las pláticas eternas y las bromas que solo nos dan risa a nosotras.',
         tone: 'mint',
         rotation: 3.2,
+        icon: 'sparkle',
       },
       {
         id: 'note-3',
-        text: 'Nivel de paciencia con el michi: 1000/10 🐱',
+        text: 'Paciencia infinita con el michi y un corazón enorme: eres maravillosa.',
         tone: 'peach',
         rotation: -2.5,
+        icon: 'paw',
       },
     ],
   },
 
-  /* -------- PÁGINA 4: EL FRASCO DE COSAS BUENAS (NOTA #1) -------- */
+  /* -------- PÁGINA 4: EL FRASCO DE GRATITUD (NOTA #1) -------- */
   positivityJar: {
-    kicker: 'PÁGINA 04 • EL COMIENZO',
+    kicker: 'PÁGINA 04 • NUESTRO COMIENZO',
     title: 'Nuestro frasco',
-    jarLabel: 'Cosas buenas',
+    jarLabel: 'Gratitud',
     noteNumber: 'Nota #1',
-    noteDate: 'Hoy • Tu cumpleaños',
-    noteText:
-      'Por celebrar un año más de tu vida y por todos los momentos bonitos, risas y aventuras que todavía nos faltan por coleccionar juntos.',
-    saveButtonLabel: 'Guardar la primera nota',
-    savingLabel: 'Guardando nota…',
+    noteDate: '28 de diciembre • Tu día',
+    noteImage: {
+      src: './photos/nota.jpg',
+      alt: 'Nota número uno escrita a mano en papel amarillo para inaugurar nuestro frasco',
+      lightboxTitle: 'Nota #1 • Nuestro frasco',
+    },
+    enlargeHint: 'Toca la nota para leerla de cerca',
+    saveButtonLabel: 'Guardar nuestra primera nota',
+    savingLabel: 'Guardando con cariño…',
     bridgeMessage:
-      'La primera de muchas. El resto nos toca llenarlo en el de verdad.',
-    reopenHint: 'Toca la nota en el frasco para leerla de nuevo ✨',
-    modalTitle: 'Nota #1 guardada',
-    closeModalLabel: 'Volver al frasco',
-    replayLabel: 'Ver animación otra vez',
+      'La primera de muchísimas. Qué ilusión empezar a llenar el de verdad juntas, amiga.',
+    reopenHint: 'Toca el frasco cuando quieras releerla',
+    replayLabel: 'Volver a ver el momento',
   },
 
-  /* ------------------ PÁGINA 5: CARTA FINAL ------------------ */
+  /* -------- PÁGINA 5: CARTA FINAL (HOJA MORADA ESCANEADA) -------- */
   finalLetter: {
-    kicker: 'PÁGINA 05 • PARA TI',
-    title: 'Una carta antes de apagar las velitas',
-    salutation: 'Querida Sher,',
-    paragraphs: [
-      'Quería regalarte algo pequeño pero especial, un rincón bonito que pudieras abrir siempre que quieras recordar lo mucho que vales y lo afortunados que somos de tenerte cerca.',
-      'Gracias por ser una persona tan auténtica, cálida y luminosa. Cada conversación, cada ocurrencia y hasta los silencios cómodos contigo se sienten como un lugar seguro. Me encanta la forma en la que cuidas a los que quieres —empezando por tu michi— y cómo haces que los momentos sencillos se vuelvan inolvidables.',
-      'Para esta nueva vuelta al sol te deseo días tranquilos, sueños cumplidos, cafés ricos, noches estrelladas sin preocupaciones y muchísimas razones nuevas para sonreír. Y claro, que nuestro frasco de cosas buenas se llene rapidísimo de recuerdos increíbles.',
-      'Nunca cambies esa esencia tan tuya. Que este cumpleaños sea apenas el prólogo de uno de los capítulos más felices de tu vida.',
-    ],
-    closing: 'Con todo mi cariño,',
-    signature: 'Tu amigo de siempre 🌙🐾',
-    confettiButtonLabel: '¡A celebrar! ✨',
-    confettiAfterLabel: '¡Otra lluvia de confeti! 🎉',
+    kicker: 'PÁGINA 05 • CON TODO MI CARIÑO',
+    title: 'Una carta para ti',
+    letterImage: {
+      src: './photos/carta.jpg',
+      alt: 'Carta de cumpleaños escrita a mano por Emily en hoja morada clara para Sherling',
+      lightboxTitle: 'Para mi mejor amiga • Sher',
+    },
+    enlargeHint: 'Toca la carta para leerla de cerca',
+    downloadButtonLabel: 'Descargar carta',
+    downloadedButtonLabel: 'Carta descargada',
+    downloadFilename: 'carta-cumpleanos-sherling.jpg',
   },
 };

@@ -1,17 +1,19 @@
 import React, { useState } from 'react';
 import type { PolaroidConfig } from '../config/cardConfig';
-import { PawIcon } from './CatIllustrations';
+import { PaperClipSticker, PawIcon, ReplayIcon } from './CatIllustrations';
 
 interface PolaroidCardProps {
   item: PolaroidConfig;
   flipBackHint: string;
   slotClassName?: string;
+  clipColor?: string;
 }
 
 export const PolaroidCard: React.FC<PolaroidCardProps> = ({
   item,
   flipBackHint,
   slotClassName = '',
+  clipColor,
 }) => {
   const [isFlipped, setIsFlipped] = useState(false);
 
@@ -33,6 +35,11 @@ export const PolaroidCard: React.FC<PolaroidCardProps> = ({
       }
     >
       <span className={`washi-tape washi-${item.tapeTone} polaroid-tape`} aria-hidden="true" />
+      {clipColor && (
+        <span className="polaroid-clip" aria-hidden="true">
+          <PaperClipSticker size={25} color={clipColor} />
+        </span>
+      )}
 
       <span className="polaroid-inner">
         {/* Frente: Foto Polaroid */}
@@ -59,8 +66,9 @@ export const PolaroidCard: React.FC<PolaroidCardProps> = ({
           <span className="polaroid-back-msg">{item.backMessage}</span>
           <span>
             <span className="polaroid-back-sig">{item.backSignature}</span>
-            <span className="polaroid-flip-cue" style={{ display: 'block' }}>
-              {flipBackHint}
+            <span className="polaroid-flip-cue">
+              <ReplayIcon size={10} />
+              <span>{flipBackHint}</span>
             </span>
           </span>
         </span>

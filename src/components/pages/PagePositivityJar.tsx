@@ -1,25 +1,61 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import type { CardConfig } from '../../config/cardConfig';
-import { FoldedNoteSvg, PositivityJarSvg, SparkleIcon } from '../CatIllustrations';
-
-type JarPhase = 'idle' | 'folding' | 'lidOpen' | 'dropping' | 'closing' | 'settled';
+import { useCatEyeTracking, type EyeTrackingPhase } from '../../hooks/useCatEyeTracking';
+import {
+  CatFaceSticker,
+  CrescentStarSticker,
+  FoldedNoteSvg,
+  HeartSticker,
+  PaperClipSticker,
+  PawTrailSticker,
+  PositivityJarSvg,
+  PostageStampSticker,
+  ReplayIcon,
+  SparkleIcon,
+  YarnBallSticker,
+  ZoomIcon,
+} from '../CatIllustrations';
+import type { LightboxItem } from '../ImageLightbox';
 
 interface PagePositivityJarProps {
   config: CardConfig['positivityJar'];
-  onModalToggle?: (isOpen: boolean) => void;
+  isActive: boolean;
+  onOpenLightbox: (item: LightboxItem) => void;
 }
 
 export const PagePositivityJar: React.FC<PagePositivityJarProps> = ({
   config,
-  onModalToggle,
+  isActive,
+  onOpenLightbox,
 }) => {
-  const [phase, setPhase] = useState<JarPhase>('idle');
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [dropDistancePx, setDropDistancePx] = useState(200);
+  const [phase, setPhase] = useState<EyeTrackingPhase>('idle');
+  const [dropDistancePx, setDropDistancePx] = useState(195);
 
   const timersRef = useRef<number[]>([]);
+  const noteRef = useRef<HTMLButtonElement | null>(null);
   const slipRef = useRef<HTMLDivElement | null>(null);
   const jarWrapRef = useRef<HTMLButtonElement | null>(null);
+
+  // Refs dedicadas para el seguimiento ocular a 60fps sin re-renders
+  const svgRef = useRef<SVGSVGElement | null>(null);
+  const leftPupilRef = useRef<SVGGElement | null>(null);
+  const rightPupilRef = useRef<SVGGElement | null>(null);
+  const leftLidRef = useRef<SVGRectElement | null>(null);
+  const rightLidRef = useRef<SVGRectElement | null>(null);
+  const settledNoteRef = useRef<SVGGElement | null>(null);
+
+  useCatEyeTracking({
+    phase,
+    isActive,
+    svgRef,
+    leftPupilRef,
+    rightPupilRef,
+    leftLidRef,
+    rightLidRef,
+    noteRef,
+    slipRef,
+    settledNoteRef,
+  });
 
   const clearTimers = useCallback(() => {
     for (const id of timersRef.current) {
@@ -32,13 +68,13 @@ export const PagePositivityJar: React.FC<PagePositivityJarProps> = ({
     return () => clearTimers();
   }, [clearTimers]);
 
-  const setModal = useCallback(
-    (open: boolean) => {
-      setIsModalOpen(open);
-      onModalToggle?.(open);
-    },
-    [onModalToggle],
-  );
+  const openNoteLightbox = () => {
+    onOpenLightbox({
+      src: config.noteImage.src,
+      alt: config.noteImage.alt,
+      title: config.noteImage.lightboxTitle,
+    });
+  };
 
   const handleSaveNote = () => {
     if (phase !== 'idle') return;
@@ -49,30 +85,24 @@ export const PagePositivityJar: React.FC<PagePositivityJarProps> = ({
       const slipRect = slipRef.current.getBoundingClientRect();
       const jarRect = jarWrapRef.current.getBoundingClientRect();
       const targetY = jarRect.top + jarRect.height * 0.78;
-      const computed = Math.max(120, Math.round(targetY - slipRect.top));
+      const computed = Math.max(115, Math.round(targetY - slipRect.top));
       setDropDistancePx(computed);
     }
 
-    // Secuencia tranquila en 4 pasos: doblar -> abrir corcho -> caer con rebote -> cerrar y brillar
+    // Secuencia pausada y delicada sincronizada con la mirada del michi:
+    // doblar (1100ms) -> abrir corcho (750ms) -> caer con rebote (1300ms) -> cerrar y brillar (950ms)
     setPhase('folding');
     timersRef.current.push(
-      window.setTimeout(() => setPhase('lidOpen'), 600),
-      window.setTimeout(() => setPhase('dropping'), 1020),
-      window.setTimeout(() => setPhase('closing'), 1780),
-      window.setTimeout(() => setPhase('settled'), 2240),
+      window.setTimeout(() => setPhase('lidOpen'), 1100),
+      window.setTimeout(() => setPhase('dropping'), 1850),
+      window.setTimeout(() => setPhase('closing'), 3150),
+      window.setTimeout(() => setPhase('settled'), 4100),
     );
   };
 
   const handleReplay = () => {
     clearTimers();
-    setModal(false);
     setPhase('idle');
-  };
-
-  const handleJarClick = () => {
-    if (phase === 'settled') {
-      setModal(true);
-    }
   };
 
   const isAnimating =
@@ -82,44 +112,124 @@ export const PagePositivityJar: React.FC<PagePositivityJarProps> = ({
     phase === 'closing';
   const isLidOpen = phase === 'lidOpen' || phase === 'dropping';
   const isNoteSettled = phase === 'closing' || phase === 'settled';
+  const isSettled = phase === 'settled';
 
   const slipClass = [
     'folded-slip',
     phase === 'folding' ? 'is-folding' : '',
     phase === 'lidOpen' ? 'is-lid-open' : '',
     phase === 'dropping' ? 'is-dropping' : '',
-    phase === 'closing' || phase === 'settled' ? 'is-settled' : '',
+    isNoteSettled ? 'is-settled' : '',
   ]
     .filter(Boolean)
     .join(' ');
 
   return (
     <div className="page-jar">
+      {/* Stickers suaves distribuidos en esquinas y márgenes */}
+      <span
+        className="cover-sticker sticker-float"
+        style={{ top: '0px', left: '-4px', opacity: 0.9 }}
+        aria-hidden="true"
+      >
+        <CrescentStarSticker size={29} moonColor="#FCE8A6" starColor="#CDB4FF" />
+      </span>
+      <span
+        className="cover-sticker sticker-sway"
+        style={{ top: '-2px', right: '-2px', opacity: 0.88, rotate: '10deg' }}
+        aria-hidden="true"
+      >
+        <PostageStampSticker size={28} bgColor="#F5EFE6" inkColor="#6FA892" motif="star" />
+      </span>
+
       <header className="page-header">
         <p className="page-kicker">{config.kicker}</p>
         <h2 className="page-title">{config.title}</h2>
       </header>
 
-      <div className="jar-stage">
-        {/* Parte superior: Nota #1 flotante + botón o mensaje puente */}
-        <div className="jar-top-zone">
-          {/* Nota #1 desplegada */}
-          <div
-            className={`floating-note ${
+      <div className={`jar-stage ${isSettled ? 'is-settled' : ''}`}>
+        {/* Stickers discretos alrededor del frasco */}
+        <span
+          className="cover-sticker"
+          style={{ bottom: '110px', left: '-2px', color: 'var(--pastel-lavender)', opacity: 0.72 }}
+          aria-hidden="true"
+        >
+          <PawTrailSticker size={28} />
+        </span>
+        <span
+          className="cover-sticker svg-sparkle-pulse"
+          style={{ bottom: '158px', left: '12px', color: 'var(--pastel-mint)' }}
+          aria-hidden="true"
+        >
+          <SparkleIcon size={13} />
+        </span>
+        <span
+          className="cover-sticker sticker-pulse"
+          style={{ bottom: '146px', right: '10px', color: 'var(--pastel-rose)', rotate: '16deg' }}
+          aria-hidden="true"
+        >
+          <HeartSticker size={14} />
+        </span>
+        <span
+          className="cover-sticker svg-sparkle-pulse"
+          style={{ bottom: '118px', right: '4px', color: 'var(--pastel-butter)' }}
+          aria-hidden="true"
+        >
+          <SparkleIcon size={12} />
+        </span>
+        <span
+          className="cover-sticker sticker-sway"
+          style={{ bottom: '4px', left: '0px', opacity: 0.86 }}
+          aria-hidden="true"
+        >
+          <YarnBallSticker size={27} color="#FFB5A7" accent="#F5EFE6" />
+        </span>
+        <span
+          className="cover-sticker sticker-float"
+          style={{ bottom: '4px', right: '0px', opacity: 0.88, rotate: '6deg' }}
+          aria-hidden="true"
+        >
+          <CatFaceSticker size={28} variant="black" />
+        </span>
+
+        {/* Zona superior: Nota #1 escaneada flotante + botón */}
+        <div className={`jar-top-zone ${isSettled ? 'is-collapsed' : ''}`}>
+          <button
+            ref={noteRef}
+            type="button"
+            className={`scanned-note-btn ${
               phase === 'folding'
                 ? 'phase-folding'
                 : phase !== 'idle'
                   ? 'phase-hidden'
                   : ''
             }`}
-            aria-hidden={phase !== 'idle'}
+            onClick={openNoteLightbox}
+            disabled={phase !== 'idle'}
+            aria-label={`${config.noteNumber}. ${config.enlargeHint}`}
           >
-            <div className="floating-note-head">
+            <span className="washi-tape washi-mint scanned-note-tape" aria-hidden="true" />
+            <span className="scanned-note-clip" aria-hidden="true">
+              <PaperClipSticker size={24} color="#CDB4FF" />
+            </span>
+            <span className="scanned-note-meta">
               <span className="floating-note-num">{config.noteNumber}</span>
               <span className="floating-note-date">{config.noteDate}</span>
-            </div>
-            <p className="floating-note-text">{config.noteText}</p>
-          </div>
+            </span>
+            <span className="scanned-note-media">
+              <img
+                src={config.noteImage.src}
+                alt={config.noteImage.alt}
+                loading="eager"
+                decoding="async"
+                draggable={false}
+              />
+            </span>
+            <span className="scanned-note-zoom-pill" aria-hidden="true">
+              <ZoomIcon size={12} />
+              <span>{config.enlargeHint}</span>
+            </span>
+          </button>
 
           {/* Papelito doblado que realiza la caída al frasco */}
           <div
@@ -131,8 +241,7 @@ export const PagePositivityJar: React.FC<PagePositivityJarProps> = ({
             <FoldedNoteSvg />
           </div>
 
-          {/* Botón centrado debajo de la nota */}
-          {phase !== 'settled' && (
+          {!isSettled && (
             <button
               type="button"
               className="jar-save-btn"
@@ -143,35 +252,21 @@ export const PagePositivityJar: React.FC<PagePositivityJarProps> = ({
               <span>{isAnimating ? config.savingLabel : config.saveButtonLabel}</span>
             </button>
           )}
-
-          {/* Mensaje puente tras guardar la primera nota */}
-          <div
-            className={`jar-bridge-wrap ${phase === 'settled' ? 'is-visible' : ''}`}
-            aria-live="polite"
-          >
-            <p className="jar-bridge-quote">“{config.bridgeMessage}”</p>
-            <p className="jar-reopen-hint">{config.reopenHint}</p>
-            <button
-              type="button"
-              className="jar-replay-btn"
-              onClick={handleReplay}
-            >
-              ↺ {config.replayLabel}
-            </button>
-          </div>
         </div>
 
-        {/* Parte inferior: Frasco transparente ilustrado + gatito sentado */}
+        {/* Frasco transparente ilustrado + michi gris atigrado que sigue la nota */}
         <div className="jar-visual-zone">
           <button
             ref={jarWrapRef}
             type="button"
-            className={`jar-svg-button ${phase === 'settled' ? 'is-clickable' : ''}`}
-            onClick={handleJarClick}
-            disabled={phase !== 'settled'}
+            className={`jar-svg-button ${isSettled ? 'is-clickable' : ''}`}
+            onClick={() => {
+              if (isSettled) openNoteLightbox();
+            }}
+            disabled={!isSettled}
             aria-label={
-              phase === 'settled'
-                ? `${config.noteNumber} dentro del frasco. Toca para volver a leerla`
+              isSettled
+                ? `${config.noteNumber} guardada dentro del frasco. ${config.reopenHint}`
                 : `${config.jarLabel} esperando la primera nota`
             }
           >
@@ -179,41 +274,36 @@ export const PagePositivityJar: React.FC<PagePositivityJarProps> = ({
               label={config.jarLabel}
               isLidOpen={isLidOpen}
               isNoteSettled={isNoteSettled}
+              svgRef={svgRef}
+              leftPupilRef={leftPupilRef}
+              rightPupilRef={rightPupilRef}
+              leftLidRef={leftLidRef}
+              rightLidRef={rightLidRef}
+              settledNoteRef={settledNoteRef}
             />
           </button>
         </div>
-      </div>
 
-      {/* Modal para releer Nota #1 en cualquier momento */}
-      {isModalOpen && (
+        {/* Mensaje puente DEBAJO del frasco tras guardar la primera nota */}
         <div
-          className="jar-modal-backdrop"
-          role="dialog"
-          aria-modal="true"
-          aria-label={config.modalTitle}
-          onClick={() => setModal(false)}
+          className={`jar-bridge-below ${isSettled ? 'is-visible' : ''}`}
+          aria-live="polite"
         >
-          <div
-            className="jar-modal-card"
-            onClick={(e) => e.stopPropagation()}
+          <p className="jar-bridge-quote">“{config.bridgeMessage}”</p>
+          <p className="jar-reopen-hint">
+            <ZoomIcon size={13} />
+            <span>{config.reopenHint}</span>
+          </p>
+          <button
+            type="button"
+            className="jar-replay-btn"
+            onClick={handleReplay}
           >
-            <div className="floating-note-head">
-              <span className="floating-note-num">{config.noteNumber}</span>
-              <span className="floating-note-date">{config.noteDate}</span>
-            </div>
-            <p className="floating-note-text" style={{ fontSize: '1.22rem' }}>
-              {config.noteText}
-            </p>
-            <button
-              type="button"
-              className="jar-modal-close"
-              onClick={() => setModal(false)}
-            >
-              {config.closeModalLabel}
-            </button>
-          </div>
+            <ReplayIcon size={12} />
+            <span>{config.replayLabel}</span>
+          </button>
         </div>
-      )}
+      </div>
     </div>
   );
 };

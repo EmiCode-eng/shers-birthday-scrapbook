@@ -10,6 +10,9 @@ interface Particle {
   y: number;
   vx: number;
   vy: number;
+  swayAmp: number;
+  swayFreq: number;
+  swayPhase: number;
   size: number;
   rotation: number;
   vRot: number;
@@ -40,28 +43,31 @@ export const ConfettiCanvas: React.FC<ConfettiCanvasProps> = ({ burstKey }) => {
     canvas.height = height * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    // Origen cerca de la parte inferior central (donde está el botón de celebrar)
+    // Origen cerca de la parte inferior central (donde está el botón de descargar carta)
     const originX = width * 0.5;
     const originY = height * 0.78;
 
     const shapes: Particle['shape'][] = ['rect', 'rect', 'circle', 'star'];
-    const count = 82;
+    const count = 92;
 
     for (let i = 0; i < count; i++) {
-      const spreadAngle = -Math.PI / 2 + (Math.random() - 0.5) * 1.45;
-      const speed = 5.5 + Math.random() * 9.5;
+      const spreadAngle = -Math.PI / 2 + (Math.random() - 0.5) * 1.38;
+      const speed = 4.2 + Math.random() * 6.8;
       particlesRef.current.push({
-        x: originX + (Math.random() - 0.5) * 40,
-        y: originY + (Math.random() - 0.5) * 16,
+        x: originX + (Math.random() - 0.5) * 44,
+        y: originY + (Math.random() - 0.5) * 18,
         vx: Math.cos(spreadAngle) * speed,
-        vy: Math.sin(spreadAngle) * speed - 2.2,
-        size: 5 + Math.random() * 5.5,
+        vy: Math.sin(spreadAngle) * speed - 2.6,
+        swayAmp: 0.25 + Math.random() * 0.55,
+        swayFreq: 0.025 + Math.random() * 0.028,
+        swayPhase: Math.random() * Math.PI * 2,
+        size: 5 + Math.random() * 5.8,
         rotation: Math.random() * Math.PI * 2,
-        vRot: (Math.random() - 0.5) * 0.18,
+        vRot: (Math.random() - 0.5) * 0.095,
         color: PASTEL_COLORS[i % PASTEL_COLORS.length],
         shape: shapes[i % shapes.length],
         life: 0,
-        maxLife: 110 + Math.random() * 55,
+        maxLife: 220 + Math.random() * 110,
       });
     }
 
@@ -86,15 +92,16 @@ export const ConfettiCanvas: React.FC<ConfettiCanvasProps> = ({ burstKey }) => {
         p.life += 1;
         if (p.life >= p.maxLife) continue;
 
-        p.vx *= 0.985;
-        p.vy = p.vy * 0.985 + 0.19; // gravedad suave
-        p.x += p.vx;
+        p.vx *= 0.986;
+        p.vy = p.vy * 0.986 + 0.088; // caída suave y prolongada
+        const sway = Math.sin(p.life * p.swayFreq + p.swayPhase) * p.swayAmp;
+        p.x += p.vx + sway;
         p.y += p.vy;
         p.rotation += p.vRot;
 
         const alpha =
-          p.life > p.maxLife * 0.72
-            ? Math.max(0, 1 - (p.life - p.maxLife * 0.72) / (p.maxLife * 0.28))
+          p.life > p.maxLife * 0.68
+            ? Math.max(0, 1 - (p.life - p.maxLife * 0.68) / (p.maxLife * 0.32))
             : 1;
 
         ctx.save();

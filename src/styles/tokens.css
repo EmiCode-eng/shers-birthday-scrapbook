@@ -1,28 +1,30 @@
 /* ==========================================================================
-   Dark Pastel ("Cozy Nocturnal") Design Tokens
+   Dark Pastel ("Cozy Charcoal") Design Tokens
+   Armonizado para enmarcar una carta escaneada en hoja morada clara / lila
    Sin negro puro (#000000) ni blanco puro (#FFFFFF)
    ========================================================================== */
 
 :root {
-  /* Superficies nocturnas */
-  --bg-backdrop: #12101b;
-  --bg-backdrop-glow: #1f1933;
-  --bg-page: #1e1b2b;
-  --bg-page-elevated: #252136;
-  --bg-page-back: #242034;
-  --bg-spine: #151221;
-  --bg-modal: rgba(18, 16, 27, 0.82);
+  /* Superficies cálidas carbón-nocturnas (evita competir con la hoja lila) */
+  --bg-backdrop: #121016;
+  --bg-backdrop-glow: #1e1a26;
+  --bg-page: #201d26;
+  --bg-page-elevated: #282430;
+  --bg-page-back: #26222e;
+  --bg-spine: #17141e;
+  --bg-modal: rgba(14, 12, 19, 0.88);
+  --bg-lightbox: rgba(14, 12, 19, 0.94);
 
   /* Textos crema suaves */
   --text-primary: #f4efe6;
-  --text-secondary: #d7cfe6;
-  --text-muted: #aba2bf;
-  --text-ink-dark: #2c263b;
-  --text-ink-soft: #4e4566;
+  --text-secondary: #dbd4e3;
+  --text-muted: #ada5ba;
+  --text-ink-dark: #2c2438;
+  --text-ink-soft: #544968;
 
-  /* Paleta pastel */
+  /* Paleta pastel complementaria a la hoja morada clara */
   --pastel-lavender: #cdb4ff;
-  --pastel-lavender-soft: rgba(205, 180, 255, 0.22);
+  --pastel-lavender-soft: rgba(205, 180, 255, 0.19);
   --pastel-mint: #a8e6cf;
   --pastel-mint-soft: rgba(168, 230, 207, 0.22);
   --pastel-peach: #ffb5a7;
@@ -31,6 +33,16 @@
   --pastel-butter-soft: rgba(252, 232, 166, 0.24);
   --pastel-rose: #f4bfd4;
   --pastel-rose-soft: rgba(244, 191, 212, 0.22);
+
+  /* Pelaje cohesivo de michis grises / atigrados / carbón */
+  --cat-gray: #6e7282;
+  --cat-gray-light: #898ea0;
+  --cat-charcoal: #3a3d4a;
+  --cat-stripe: #464a59;
+  --cat-cream: #eae5df;
+  --cat-rim: #d7c8f6;
+  --cat-eye: #a9cfa8;
+  --cat-nose: #f2b4b0;
 
   /* Papel Polaroid y notas */
   --paper-cream: #f5efe6;
@@ -41,25 +53,26 @@
   --paper-rose: #f9e6ee;
 
   /* Bordes y sombras cálidas */
-  --border-subtle: rgba(205, 180, 255, 0.16);
-  --border-strong: rgba(205, 180, 255, 0.32);
-  --shadow-book: 0 24px 60px rgba(10, 8, 18, 0.65), 0 6px 20px rgba(10, 8, 18, 0.45);
-  --shadow-card: 0 10px 24px rgba(11, 9, 20, 0.42);
-  --shadow-sticky: 0 8px 18px rgba(11, 9, 20, 0.34);
+  --border-subtle: rgba(215, 200, 246, 0.15);
+  --border-strong: rgba(215, 200, 246, 0.34);
+  --shadow-book: 0 24px 60px rgba(8, 7, 13, 0.68), 0 6px 20px rgba(8, 7, 13, 0.46);
+  --shadow-card: 0 10px 24px rgba(9, 8, 15, 0.44);
+  --shadow-letter: 0 16px 36px rgba(9, 7, 14, 0.56), 0 4px 12px rgba(9, 7, 14, 0.38);
+  --shadow-sticky: 0 8px 18px rgba(9, 8, 15, 0.36);
 
   /* Tipografías */
   --font-display: 'Fredoka', ui-rounded, 'Hiragino Maru Gothic ProN', system-ui, sans-serif;
   --font-hand: 'Caveat', 'Segoe Print', 'Bradley Hand', cursive;
   --font-body: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  /* Radii y dimensiones */
+  /* Radii */
   --radius-book: 20px;
   --radius-card: 12px;
   --radius-pill: 999px;
 
-  /* Tiempos de animación */
-  --turn-duration: 680ms;
-  --turn-easing: cubic-bezier(0.22, 0.61, 0.36, 1);
-  --flip-duration: 620ms;
-  --flip-easing: cubic-bezier(0.34, 1.32, 0.64, 1);
+  /* Tiempos de animación pausados y delicados */
+  --turn-duration: 1120ms;
+  --turn-easing: cubic-bezier(0.24, 0.58, 0.32, 1);
+  --flip-duration: 980ms;
+  --flip-easing: cubic-bezier(0.32, 1.18, 0.56, 1);
 }
